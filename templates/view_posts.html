@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>All Blog Posts</h2>
+
+{% for post in posts %}
+<div style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+    <h3>{{ post['title'] }}</h3>
+    <p>{{ post['content'] }}</p>
+    <small>By: {{ post['username'] }} on {{ post['created_at'] }}</small>
+    <br><br>
+
+    {% if session.get('user_id') == post['user_id'] %}
+    <a href="{{ url_for('edit_post', post_id=post['id']) }}">Edit</a> |
+    <a href="{{ url_for('delete_post', post_id=post['id']) }}">Delete</a>
+    {% endif %}
+</div>
+{% endfor %}
+
+{% endblock %}
